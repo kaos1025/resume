@@ -150,14 +150,16 @@
 - **Operational hardening**: Sentry error monitoring, 8 passing Playwright E2E specs (auth, order, cancel, coupon, guest cart, admin), RLS + service-role separation, raw-source retention + HTML sanitization for imported product descriptions
 - **Stack**: Next.js 14 (App Router), Tailwind + shadcn/ui, Supabase (PostgreSQL + Auth + Storage + Edge Functions), TossPayments, Sentry, Vercel, Playwright E2E
 
-### 📈 KronosStock — Korean Stock Prediction + Dry-Run Automation (AAAI 2026 Kronos-mini)
+### 📈 KronosStock — Korean-Equity Research Ledger + Autonomous Paper Trading (real orders structurally blocked)
 
-`2026` · **Solo Developer (Backend + ML Integration)** · [github.com/kaos1025/KronosStock](https://github.com/kaos1025/KronosStock)
+`2026 – ongoing` · **Solo Developer (Backend + ML Integration)** · [github.com/kaos1025/KronosStock](https://github.com/kaos1025/KronosStock)
 
 - **Productionizing a research model**: vendored AAAI 2026 Kronos-mini directly into a KOSPI/KOSDAQ daily price-prediction pipeline — CPU inference with a once-per-process singleton load for resource efficiency
-- **Safety-first automation design**: runs the full Forecast → Signal → Paper Order → Digest flow on FastAPI + Redis + APScheduler in **dry-run mode by default** — real broker order-API calls are blocked at the source
-- **External-API ops + testing/CI-CD**: 3-tier data fallback (incl. a brokerage Open API) with rate-limit handling; network-free unit tests via model stubs + fakeredis; auto-deploy to a VPS via GitHub Actions
-- **Stack**: Python 3.11, FastAPI, Redis, APScheduler, PyTorch CPU, Docker Compose, GitHub Actions
+- **Permanent ledgers with a no-look-ahead contract**: inputs, scores, AI requests/responses, and settlement live in separate TTL-free append-only SQLite ledgers enforcing four canonical timestamps (`as_of`, `source_as_of`, `ingested_at`, `available_data_cutoff`) — tests fail if any post-cutoff data reaches a feature, corrections are appended as new events rather than overwriting, and every decision is settled at T+1 / T+5 / T+20
+- **A deterministic control layer on top of LLM output**: the AI only emits schema-validated proposals and **the deterministic risk engine owns the final quantity** — malformed JSON, uncited claims, cross-symbol comparison, timeouts, and provider failures all fail closed into abstention, while position/aggregate exposure caps, a daily loss stop, and a drawdown kill switch are enforced in code
+- **Real orders blocked by construction**: a paper fill can only use the *next* session's observation, never the one the decision was made from; broker order APIs are excluded by a static dependency scan; every execution gate is disabled by default behind a shadow-mode-first rollout; run/source/feature status taxonomies stay separate and license-unverified data contributes zero
+- **External-API ops + testing/CI-CD**: 3-tier data fallback (incl. a brokerage Open API) with rate-limit handling; network-free tests via model stubs + fakeredis; large pytest suites over risk, ledger migrations, and the read-only API (single files exceeding 2,000 lines); systemd services/timers plus auto-deploy to a VPS via GitHub Actions
+- **Stack**: Python 3.11/3.12, FastAPI, SQLite (append-only ledger), Redis, APScheduler, PyTorch CPU, Docker Compose, systemd, GitHub Actions
 
 ### 🍕 Pizza of Legend Express — B2B Hotel QR-Ordering PWA
 

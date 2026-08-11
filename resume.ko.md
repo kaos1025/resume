@@ -150,14 +150,16 @@
 - **운영 안정화**: Sentry 에러 모니터링 연동, Playwright E2E 8개 스펙(인증·주문·취소·쿠폰·게스트 장바구니·어드민) 통과, RLS + service-role 분리, 외부 유입 상세설명 원본 보존 + HTML sanitize
 - **기술 스택**: Next.js 14 (App Router), Tailwind + shadcn/ui, Supabase (PostgreSQL + Auth + Storage + Edge Functions), TossPayments, Sentry, Vercel, Playwright E2E
 
-### 📈 KronosStock — AAAI 2026 Kronos-mini 모델 기반 한국주식 예측 + dry-run 자동화
+### 📈 KronosStock — 한국주식 리서치 원장 + 자율 페이퍼 트레이딩 (실주문 구조적 차단)
 
-`2026` · **Solo Developer (Backend + ML Integration)** · [github.com/kaos1025/KronosStock](https://github.com/kaos1025/KronosStock)
+`2026 – 진행 중` · **Solo Developer (Backend + ML Integration)** · [github.com/kaos1025/KronosStock](https://github.com/kaos1025/KronosStock)
 
 - **ML 논문 모델의 프로덕션 통합**: AAAI 2026 Kronos-mini를 직접 vendoring하여 KOSPI/KOSDAQ 일봉 예측 파이프라인에 통합 — CPU 추론, 프로세스당 1회 싱글톤 로드로 리소스 최적화
-- **안전장치 우선 자동화 설계**: FastAPI + Redis + APScheduler 기반 Forecast → Signal → Paper Order → Digest 자동화를 **dry-run 기본 모드**로 운영 — 실제 broker 주문 API 호출 원천 차단
-- **외부 API 운영 + 테스트/CI-CD**: 증권 API 포함 3-tier 데이터 fallback + 레이트리밋 대응, 모델 stub + fakeredis로 네트워크 무의존 단위 테스트, GitHub Actions → VPS 자동 배포
-- **기술 스택**: Python 3.11, FastAPI, Redis, APScheduler, PyTorch CPU, Docker Compose, GitHub Actions
+- **영구 원장 + no-look-ahead 계약 설계**: 입력·점수·AI 요청/응답·성과를 TTL 없는 append-only SQLite 원장으로 분리하고 `as_of` / `source_as_of` / `ingested_at` / `available_data_cutoff` 4개 canonical timestamp를 강제 — cutoff 이후 데이터가 feature에 섞이면 테스트가 실패하도록 회귀 방어, 정정은 덮어쓰기가 아닌 새 이벤트로 적재, T+1/T+5/T+20 의무 정산
+- **LLM 출력 위에 결정론적 통제 계층**: AI는 스키마 검증된 제안만 만들고 **최종 수량은 결정론적 리스크 엔진이 소유** — 잘못된 JSON·미인용 주장·교차 비교·타임아웃·모델 실패는 전부 fail-closed 기권으로 처리하고, 포지션·총노출 캡, 일일 손실 스탑, 드로다운 킬스위치를 코드로 강제
+- **실주문 차단을 구조로 보장**: 페이퍼 체결은 판단에 사용된 관측이 아닌 **다음 세션 관측으로만** 발생(자기참조 체결 금지), 브로커 주문 API는 의존성 그래프 정적 스캔으로 배제, 모든 실행 게이트는 기본 비활성 + 섀도 모드 선행, 상태 taxonomy(run/source/feature) 분리와 라이선스 미확인 데이터의 기여도 0 처리
+- **외부 API 운영 + 테스트/CI-CD**: 증권 API 포함 3-tier 데이터 fallback + 레이트리밋 대응, 모델 stub + fakeredis로 네트워크 무의존 테스트, 리스크·원장 마이그레이션·읽기전용 API에 대한 대규모 pytest 스위트(단일 파일 2,000줄 이상 포함), systemd service/timer + GitHub Actions → VPS 자동 배포
+- **기술 스택**: Python 3.11/3.12, FastAPI, SQLite (append-only ledger), Redis, APScheduler, PyTorch CPU, Docker Compose, systemd, GitHub Actions
 
 ### 🍕 Pizza of Legend Express — B2B 호텔 QR 주문 PWA
 
