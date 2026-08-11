@@ -13,7 +13,7 @@
 - 옥션/지마켓 **16년**, Item Engineering팀 **팀장 3년** (최대 19명 리딩)
 - **3억 건 · 수천 TPS** 규모 상품 플랫폼 아키텍처 설계·구축·운영 전 주기 경험
 - 레거시 현대화 (MSA 전환, MySQL Sharding, MSSQL→MongoDB 이관) 및 무중단 대규모 마이그레이션 전문
-- **AI·풀스택 인디 프로덕트 직접 설계·출시·운영** — Google Play 정식 출시 앱(SuppleCut), 라이브 커머스 자사몰(jullyssy.shop), B2B 호텔 QR 주문 PWA(Pizza of Legend) 포함
+- **AI·풀스택 인디 프로덕트 직접 설계·출시·운영** — Google Play 정식 출시 앱(SuppleCut), 실결제 운영 중인 커머스 자사몰(jullyssy.shop), 실제 업체 납품 B2B QR 주문 PWA(Pizza of Legend) 포함
 
 ---
 
@@ -22,14 +22,14 @@
 | 구분 | 기술 |
 | --- | --- |
 | **Backend** | Java 21 (주력), Spring Boot 3.x, C#.NET, Python 3.11 |
-| **Frontend / Mobile** | Next.js 14 (App Router), Flutter / Dart |
+| **Frontend / Mobile** | Next.js 14 (App Router), Flutter / Dart, Preact + Vite |
 | **DB / Storage** | MySQL (Sharding), MSSQL, MongoDB (WiredTiger), PostgreSQL, Redis, Supabase |
 | **Messaging / Pipeline** | Apache Kafka, Apache Spark (Streaming), APScheduler |
-| **Infra / Ops** | Kubernetes (Private Cloud), Prometheus, Grafana, DataDog ｜ GitHub Actions (CI/CD), Docker, Vercel, Cloudflare Pages, Supabase Edge Functions |
+| **Infra / Ops** | Kubernetes (Private Cloud), Prometheus, Grafana, DataDog ｜ GitHub Actions (CI/CD), Docker, Vercel, Cloudflare Pages · Workers, Supabase Edge Functions, Firebase (App Check · Analytics) |
 | **Middleware** | Apache ShardingSphere-JDBC |
-| **AI / ML / LLM 통합** | Gemini · Claude API 통합, 비용 티어 기반 멀티 모델 라우팅, LLM 비용 통제 패턴 (캐시·레이트리밋·지출 상한 서킷브레이커), AI 보조 개발 (Claude Code) |
+| **AI / ML / LLM 통합** | Gemini · Claude API 통합, 비용 티어 기반 멀티 모델 라우팅, Cloudflare AI Gateway 경유 라우팅, LLM 비용 통제 패턴 (캐시·레이트리밋·지출 상한 서킷브레이커), AI 보조 개발 (Claude Code) |
 | **Payments** | TossPayments, Google Play Billing (IAP) |
-| **협업 / 테스트** | Git, Jira, Postman, Playwright (E2E) |
+| **협업 / 테스트** | Git, Jira, Postman, Playwright (E2E), Vitest |
 | **Architecture** | MSA, CQRS, Event-Driven, Saga Pattern, DDD, BFF/Proxy, 멱등 작업 큐(Idempotent Job Queue) |
 
 ---
@@ -121,27 +121,33 @@
 
 - **조합 분석 엔진 설계**: 단일 제품 스캔이 아닌 "사료+보충제 조합" 분석 — 체중별 독성 역치(D3·Iron·Ca)·성분 중복·기전 충돌 동시 평가로 단일 스캔 서비스와 차별화
 - **LLM 비용 통제 백엔드**: Supabase Edge Function (Deno/TS) 프록시로 API 키 서버 격리 + IP/디바이스 레이트리밋 + 지출 상한 서킷브레이커 + 카탈로그 캐시 선조회로 호출 비용 최소화
-- **BM 피벗 의사결정**: 유료 IAP 리포트($1.99)를 Android 내부 트랙에서 실검증한 뒤, 시장 데이터 기반으로 웹 단독 + Chewy/Amazon Affiliate 무료 모델로 전환 — 제품 전략 의사결정까지 솔로 수행
+- **BM 피벗 의사결정 후 구현까지**: 유료 IAP 리포트($1.99)를 Android 내부 트랙에서 실검증한 뒤, 시장 데이터 기반으로 웹 단독 + Chewy/Amazon Affiliate 무료 모델로 전환 — 전환 결정에 그치지 않고 stage 기반 어필리에이트 리다이렉트 라우팅·제품 유형별 링크 생성·경유 단계 이벤트 추적·제휴 네트워크 사이트 검증까지 직접 구축
+- **오탐 방지 가드**: 분석 결과에 데이터 출처(provenance) 라벨링, 제품 미인식 시 `no_products` 중립 상태로 이전 결과 잔존 차단, 엔진 프롬프트 parity 해시 락으로 무단 변경 감지 — 구리 임계값 밴딩·견종 표기 정규화 등 도메인 보정 반영
 - **기술 스택**: Flutter, Supabase Edge Function (Deno/TS), Supabase Postgres, Gemini Flash, Cloudflare Pages, Playwright E2E
 
-### 🧪 SuppleCut — AI 영양제 스택 분석 모바일 앱
+### 🧪 SuppleCut — AI 영양제 스택 분석 앱 + 웹 체커
 
-`2026` · **Solo Developer (1인 풀스택)** · [supplecut.com](https://supplecut.com) · [github.com/kaos1025/yak-biseo_mvp](https://github.com/kaos1025/yak-biseo_mvp) · Google Play 정식 출시
+`2026 – 진행 중` · **Solo Developer (1인 풀스택)** · [supplecut.com](https://supplecut.com) · [github.com/kaos1025/yak-biseo_mvp](https://github.com/kaos1025/yak-biseo_mvp) · Google Play 정식 출시
 
 - **멀티 LLM 라우팅**: Gemini Flash (무료, 결정적 분석 — OCR·중복·UL 계산) → Claude Sonnet (유료 IAP $1.99, narrative 설명) — "Decisions by Engine, Explanations by AI" 원칙으로 비용/품질 분리
+- **API 키 서버 격리 프록시 (Cloudflare Workers)**: Firebase App Check 검증 미들웨어 + 레이트리밋 + CORS 화이트리스트로 클라이언트에서 키 제거, Claude 호출은 Cloudflare AI Gateway 경유로 전환(지역 라우팅 대응), 프록시 단독 vitest 스위트 7종으로 인증·레이트리밋·에러 계약 회귀 방어
+- **웹 무료 체커 채널 신규 구축 (`/check`)**: 앱 설치 없이 쓰는 진입점을 Preact + Vite MPA로 추가 — 기존 프로덕션 랜딩 회귀 0(diff 1줄), gzip 26KB 번들 예산 준수, 서버 판정값 재계산 없이 방어적 envelope 파싱(차단·응답누락·마크다운 펜스 케이스 가드), 단위·렌더 테스트 65개, 작성자와 분리된 독립 코드리뷰 사인오프
 - **20/20 약사 검수 테스트 케이스 통과** (3~12개 제품 케이스, 7-product GABA 경로 중첩 등 엣지 케이스 포함)
-- **컨셉 → 1개월 만에 Google Play 비공개 베타, 이후 정식 출시** — Google Play Billing IAP 통합 (실기기 검증)
-- **기술 스택**: Flutter / Dart, Google Gemini API, Anthropic Claude API, Google Play Billing, Cloudflare Pages
+- **측정 가능한 제품 검증 체계 설계**: 분석 시작 → 완료 → 결과 → 페이월 → 구매 퍼널 이벤트 규약 정의 + 프라이버시 경계 명문화(성분·복용량·이미지·식별자 전송 금지), 빌드타임 코호트 분리, 릴리스 전 DebugView 시나리오 게이트 9종, 5인 파일럿 → 25인 확대의 사전등록 의사결정 기준(GO / ITERATE / STOP) 수립
+- **컨셉 → 1개월 만에 Google Play 비공개 베타, 이후 정식 출시** — Google Play Billing IAP 통합 (실기기 검증), 콘텐츠 해시 기반 분석 캐시 키·중복 결제 시도 차단 등 운영 하드닝
+- **기술 스택**: Flutter / Dart, Cloudflare Workers (프록시) · AI Gateway · Pages, Firebase App Check · Analytics, Preact + Vite, Google Gemini API, Anthropic Claude API, Google Play Billing, Vitest
 
 ### 🛒 Jullyssy Mall — 여성 패션 자사몰 (클라이언트 프로젝트)
 
-`2026 – 진행 중` · **Solo Developer (1인 풀스택)** · [jullyssy.shop](https://jullyssy.shop) (라이브 운영, PG 심사 진행 중)
+`2026 – 진행 중` · **Solo Developer (1인 풀스택)** · [jullyssy.shop](https://jullyssy.shop) (라이브 · 실결제 운영 중)
 
 - **컨셉 → 라이브 배포까지 약 1개월** 솔로 개발 — 네이버 스마트스토어를 독립 자사몰로 전환하는 실제 클라이언트 프로젝트. 네이버 Commerce API로 기존 상품 배치 임포트.
-- **결제·주문 안정성**: TossPayments 통합 (카드·계좌이체·카카오페이·네이버페이) + raw response JSONB 보관(분쟁 대비), 재고 차감 RPC + Order Snapshot 패턴으로 동시성·주문 정확성 보장
-- **SEO 자동 생성 백엔드 파이프라인**: Supabase Edge Function (seo-generate-worker) + pg_cron 스케줄 + dead-letter queue + stuck-recover 복구 로직으로 메타데이터 자동 생성·승인 워크플로우 구축
-- **커머스 풀기능 운영**: 카카오 OAuth 로그인, 쿠폰(정액/정률·최소주문), 리뷰(별점+이미지+키/몸무게/사이즈 태그 요약 RPC), 반품/교환, 이벤트 카테고리, 어드민(상품·주문·송장·배너) — 53개 마이그레이션으로 점진적 확장
-- **운영 안정화**: Sentry 에러 모니터링 연동, Playwright E2E 8개 스펙(인증·주문·취소·쿠폰·게스트 장바구니·어드민) 통과, RLS + service-role 분리
+- **결제·주문 안정성**: TossPayments 통합 (카드·계좌이체·카카오페이·네이버페이) + raw response JSONB 보관(분쟁 대비), 재고 차감 RPC + Order Snapshot 패턴으로 동시성·주문 정확성 보장 — PG 심사 통과 후 실결제 운영
+- **외부 채널 동기화 운영**: 스마트스토어 재고·품절·판매상태 동기화 cron 구축, 외부 API IP 화이트리스트 대응 고정 IP 프록시 경유, 429 레이트리밋 백오프, 재고 미변경 시 no-op UPDATE·캐시 무효화 skip으로 불필요한 쓰기 제거
+- **SEO 자동 생성 백엔드 파이프라인**: Supabase Edge Function (seo-generate-worker) + pg_cron 스케줄 + dead-letter queue + stuck-recover 복구 로직으로 메타데이터 자동 생성·승인 워크플로우 구축 (DB IO 예산에 맞춰 cron 빈도 튜닝)
+- **검색 유입 측정 루프**: Google Search Console 검색성과 스냅샷 수집 + URL 검사 타임아웃 바운드로 504 해소, 네이버 RSS 상품 피드·서치어드바이저 연동, PDP BreadcrumbList / FAQPage JSON-LD, 네이버 애널리틱스(WCS) 도입
+- **커머스 풀기능 운영**: 카카오 OAuth 로그인, 쿠폰(정액/정률·최소주문), 리뷰(별점+이미지+키/몸무게/사이즈 태그 요약 RPC), 반품/교환 4단계(백엔드·어드민·마이페이지·webhook 동기화), 송장 추적 폴링 기반 배송완료 자동전환(dryRun 프리뷰 게이트 → 런북 승격), 어드민(상품·주문·송장·배너) — 58개 마이그레이션으로 점진적 확장
+- **운영 안정화**: Sentry 에러 모니터링 연동, Playwright E2E 8개 스펙(인증·주문·취소·쿠폰·게스트 장바구니·어드민) 통과, RLS + service-role 분리, 외부 유입 상세설명 원본 보존 + HTML sanitize
 - **기술 스택**: Next.js 14 (App Router), Tailwind + shadcn/ui, Supabase (PostgreSQL + Auth + Storage + Edge Functions), TossPayments, Sentry, Vercel, Playwright E2E
 
 ### 📈 KronosStock — AAAI 2026 Kronos-mini 모델 기반 한국주식 예측 + dry-run 자동화
@@ -158,8 +164,10 @@
 `2026` · **Solo Developer (1인 풀스택)** · [github.com/kaos1025/Pizza-of-Legend-Express](https://github.com/kaos1025/Pizza-of-Legend-Express) · **실제 B2B 납품 운영**
 
 - **실제 업체 납품·운영 중**: 영종도 호텔 5곳의 외국인 투숙객을 고객으로 하는 업체에 QR 주문 시스템 납품 — 무가입·무설치 QR 스캔 주문 PWA, 실사용자·실주문 기반 운영
-- **다국어 주문 경험 + 실시간 관제**: EN/中文/日本語 지원 (next-intl), Supabase Realtime 주문 관제 + 텔레그램/푸시 알림 (점주 Admin UI에서 직접 설정)
-- **기술 스택**: Next.js 14, next-intl, Supabase (Realtime + Postgres), PWA
+- **인증 없는 구조에서 주문 무결성 확보**: 클라이언트가 보낸 가격을 신뢰하지 않고 DB 재조회로 서버에서 총액 재계산, IP 기반 레이트리밋(429 + Retry-After), honeypot 필드에 걸린 봇에는 가짜 성공 응답 반환, 객실번호 서버 정규식 검증 — 로그인 제거로 얻은 UX와 보안을 맞바꾸지 않는 설계
+- **영업시간 판정을 DB 트리거로 최종 강제**: Postgres BEFORE INSERT 트리거가 매장 설정(JSONB)을 읽어 Asia/Seoul 기준으로 판정하고 자정 횡단 영업구간까지 처리, 예외를 409 + 에러 코드로 매핑해 다국어 안내로 연결 — API 직접 호출·탭 방치 우회 차단
+- **다국어 주문 경험 + 다중 채널 주문 알림**: EN/中文/日本語 지원 (next-intl), Supabase Realtime 관제 + TTS 음성 + Web Push + 텔레그램 (점주 Admin UI에서 직접 설정) — 주문 누락이 곧 매출 손실인 현장 요구 반영
+- **기술 스택**: Next.js 14, next-intl, Zustand, Supabase (Realtime + Postgres + Edge Functions), PWA, Playwright E2E 10개 스펙
 
 ### 🧩 그 외 프로젝트
 

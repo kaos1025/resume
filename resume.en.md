@@ -13,7 +13,7 @@
 - **16 years** at Auction/Gmarket; **3 years** leading the Item Engineering team (up to 19 engineers)
 - Full-lifecycle architecture, build, and operations of a product platform at **300M+ records · thousands of TPS**
 - Legacy modernization specialist — MSA migration, MySQL sharding, MSSQL→MongoDB migration, and zero-downtime large-scale data migration
-- **Personally designs, ships, and operates AI/full-stack indie products** — including a released Google Play app (SuppleCut), a live D2C commerce store (jullyssy.shop), and a B2B hotel QR-ordering PWA (Pizza of Legend)
+- **Personally designs, ships, and operates AI/full-stack indie products** — including a released Google Play app (SuppleCut), a D2C commerce store taking live payments (jullyssy.shop), and a B2B hotel QR-ordering PWA delivered to a real client (Pizza of Legend)
 
 ---
 
@@ -22,14 +22,14 @@
 | Category | Technologies |
 | --- | --- |
 | **Backend** | Java 21 (primary), Spring Boot 3.x, C#.NET, Python 3.11 |
-| **Frontend / Mobile** | Next.js 14 (App Router), Flutter / Dart |
+| **Frontend / Mobile** | Next.js 14 (App Router), Flutter / Dart, Preact + Vite |
 | **DB / Storage** | MySQL (Sharding), MSSQL, MongoDB (WiredTiger), PostgreSQL, Redis, Supabase |
 | **Messaging / Pipeline** | Apache Kafka, Apache Spark (Streaming), APScheduler |
-| **Infra / Ops** | Kubernetes (Private Cloud), Prometheus, Grafana, DataDog ｜ GitHub Actions (CI/CD), Docker, Vercel, Cloudflare Pages, Supabase Edge Functions |
+| **Infra / Ops** | Kubernetes (Private Cloud), Prometheus, Grafana, DataDog ｜ GitHub Actions (CI/CD), Docker, Vercel, Cloudflare Pages & Workers, Supabase Edge Functions, Firebase (App Check · Analytics) |
 | **Middleware** | Apache ShardingSphere-JDBC |
-| **AI / ML / LLM** | Gemini & Claude API integration, cost-tiered multi-model routing, LLM cost-control patterns (caching, rate limiting, spend-cap circuit breaker), AI-assisted development (Claude Code) |
+| **AI / ML / LLM** | Gemini & Claude API integration, cost-tiered multi-model routing, routing via Cloudflare AI Gateway, LLM cost-control patterns (caching, rate limiting, spend-cap circuit breaker), AI-assisted development (Claude Code) |
 | **Payments** | TossPayments, Google Play Billing (IAP) |
-| **Collaboration / Testing** | Git, Jira, Postman, Playwright (E2E) |
+| **Collaboration / Testing** | Git, Jira, Postman, Playwright (E2E), Vitest |
 | **Architecture** | MSA, CQRS, Event-Driven, Saga Pattern, DDD, BFF/Proxy, Idempotent Job Queue |
 
 ---
@@ -121,27 +121,33 @@
 
 - **Combo-analysis engine design**: not single-product scanning but "food + supplement combo" analysis — simultaneously evaluates weight-based toxicity thresholds (D3, Iron, Ca), ingredient overlap, and mechanism conflicts, differentiating from single-scan services
 - **LLM cost-control backend**: Supabase Edge Function (Deno/TS) proxy isolates API keys server-side + IP/device rate limiting + spend-cap circuit breaker + catalog cache pre-lookup to minimize LLM call cost
-- **BM pivot decision**: live-validated a paid IAP report ($1.99) on the Android internal track, then pivoted to a web-only free model with Chewy/Amazon affiliate based on market data — owning product-strategy decisions solo
+- **BM pivot decision, then the implementation**: live-validated a paid IAP report ($1.99) on the Android internal track, then pivoted to a web-only free model with Chewy/Amazon affiliate based on market data — and built the pivot out myself: staged affiliate redirect routing, product-type-aware link generation, routing-stage event tracking, and affiliate-network site verification
+- **Guards against false positives**: data-provenance labelling on analysis output, a neutral `no_products` state that prevents stale results from lingering when nothing is recognized, and prompt parity-hash locks that detect unreviewed engine-prompt changes — plus domain corrections such as copper threshold banding and breed-name canonicalization
 - **Stack**: Flutter, Supabase Edge Functions (Deno/TS), Supabase Postgres, Gemini Flash, Cloudflare Pages, Playwright E2E
 
-### 🧪 SuppleCut — AI Supplement Stack Analyzer
+### 🧪 SuppleCut — AI Supplement Stack Analyzer (app + web checker)
 
-`2026` · **Solo Developer (full-stack)** · [supplecut.com](https://supplecut.com) · [github.com/kaos1025/yak-biseo_mvp](https://github.com/kaos1025/yak-biseo_mvp) · Released on Google Play
+`2026 – ongoing` · **Solo Developer (full-stack)** · [supplecut.com](https://supplecut.com) · [github.com/kaos1025/yak-biseo_mvp](https://github.com/kaos1025/yak-biseo_mvp) · Released on Google Play
 
 - **Multi-LLM routing**: Gemini Flash (free, deterministic analysis — OCR, dedup, UL calculation) → Claude Sonnet (paid IAP $1.99, narrative explanation) — "Decisions by Engine, Explanations by AI" to separate cost from quality
+- **Key-isolating proxy backend (Cloudflare Workers)**: Firebase App Check verification middleware + rate limiting + CORS allowlist removed API keys from the client; Claude traffic moved behind Cloudflare AI Gateway (for geo routing), with a dedicated vitest suite (7 files) guarding the auth, rate-limit, and error contracts
+- **Built a new free web-checker channel (`/check`)**: an install-free entry point as a Preact + Vite MPA — zero regression on the existing production landing page (1-line diff), a 26KB gzip bundle budget, defensive envelope parsing that never recomputes server verdicts (guards for blocked responses, missing candidates, markdown fences), 65 unit/render tests, and an independent code-review sign-off separate from the author
 - **Passed 20/20 pharmacist-reviewed test cases** (3–12 product cases, including edge cases like 7-product GABA pathway overlap)
-- **Concept → Google Play closed beta in one month, now fully released** — Google Play Billing IAP integrated (verified on real devices)
-- **Stack**: Flutter / Dart, Google Gemini API, Anthropic Claude API, Google Play Billing, Cloudflare Pages
+- **Designed a measurable product-validation system**: a funnel event contract (analysis start → complete → result → paywall → purchase) with an explicit privacy boundary (never send ingredients, doses, images, or identifiers), build-time cohort separation, a 9-scenario DebugView release gate, and pre-registered decision criteria (GO / ITERATE / STOP) for a 5-person pilot expanding to 25
+- **Concept → Google Play closed beta in one month, now fully released** — Google Play Billing IAP integrated (verified on real devices), plus operational hardening such as content-hash analysis cache keys and duplicate-purchase prevention
+- **Stack**: Flutter / Dart, Cloudflare Workers (proxy) · AI Gateway · Pages, Firebase App Check & Analytics, Preact + Vite, Google Gemini API, Anthropic Claude API, Google Play Billing, Vitest
 
 ### 🛒 Jullyssy Mall — Women's Fashion D2C Store (client project)
 
-`2026 – ongoing` · **Solo Developer (full-stack)** · [jullyssy.shop](https://jullyssy.shop) (live; PG review in progress)
+`2026 – ongoing` · **Solo Developer (full-stack)** · [jullyssy.shop](https://jullyssy.shop) (live, taking real payments)
 
 - **Concept → live in ~1 month** — a real client project migrating a Naver Smart Store into an independent D2C store; bulk-imported existing products via the Naver Commerce API
-- **Payment/order reliability**: TossPayments integration (card, bank transfer, KakaoPay, NaverPay) + raw-response JSONB retention (for dispute handling); atomic stock decrement via RPC + Order Snapshot pattern for concurrency and order accuracy
-- **Automated SEO backend pipeline**: Supabase Edge Function (seo-generate-worker) + pg_cron schedule + dead-letter queue + stuck-recover logic for automated metadata generation and an approval workflow
-- **Full commerce operations**: Kakao OAuth login, coupons (fixed/percentage, minimum-order), reviews (rating + image + height/weight/size tag-summary RPC), returns/exchanges, event categories, admin (products, orders, tracking numbers, banners) — scaled progressively across 53 migrations
-- **Operational hardening**: Sentry error monitoring, 8 passing Playwright E2E specs (auth, order, cancel, coupon, guest cart, admin), RLS + service-role separation
+- **Payment/order reliability**: TossPayments integration (card, bank transfer, KakaoPay, NaverPay) + raw-response JSONB retention (for dispute handling); atomic stock decrement via RPC + Order Snapshot pattern for concurrency and order accuracy — now past PG review and processing real payments
+- **External-channel sync operations**: a cron that syncs Smart Store stock, sold-out state, and selling status; routed through a static-IP proxy to satisfy the external API's IP allowlist; 429 rate-limit backoff; and a no-op UPDATE / cache-invalidation skip when stock is unchanged, cutting needless writes
+- **Automated SEO backend pipeline**: Supabase Edge Function (seo-generate-worker) + pg_cron schedule + dead-letter queue + stuck-recover logic for automated metadata generation and an approval workflow (cron frequency tuned to the DB IO budget)
+- **Search-acquisition measurement loop**: Google Search Console performance snapshots (with URL-inspection timeouts bounded to fix 504s), a Naver RSS product feed + Search Advisor integration, BreadcrumbList / FAQPage JSON-LD on PDPs, and Naver Analytics (WCS)
+- **Full commerce operations**: Kakao OAuth login, coupons (fixed/percentage, minimum-order), reviews (rating + image + height/weight/size tag-summary RPC), a 4-phase returns/exchanges flow (backend, admin, my-page, webhook sync), automatic delivery completion from tracking-number polling (dry-run preview gate → runbook promotion), admin (products, orders, tracking numbers, banners) — scaled progressively across 58 migrations
+- **Operational hardening**: Sentry error monitoring, 8 passing Playwright E2E specs (auth, order, cancel, coupon, guest cart, admin), RLS + service-role separation, raw-source retention + HTML sanitization for imported product descriptions
 - **Stack**: Next.js 14 (App Router), Tailwind + shadcn/ui, Supabase (PostgreSQL + Auth + Storage + Edge Functions), TossPayments, Sentry, Vercel, Playwright E2E
 
 ### 📈 KronosStock — Korean Stock Prediction + Dry-Run Automation (AAAI 2026 Kronos-mini)
@@ -158,8 +164,10 @@
 `2026` · **Solo Developer (full-stack)** · [github.com/kaos1025/Pizza-of-Legend-Express](https://github.com/kaos1025/Pizza-of-Legend-Express) · **In real B2B operation**
 
 - **Delivered to and operated by a real business client**: a QR-ordering system for a business serving foreign guests at 5 hotels in Yeongjong, Korea — no-sign-up, no-install QR-scan PWA, running on real users and real orders
-- **Multilingual ordering + real-time operations**: EN / 中文 / 日本語 (next-intl), Supabase Realtime order monitoring + Telegram/push notifications (configurable from the owner's admin UI)
-- **Stack**: Next.js 14, next-intl, Supabase (Realtime + Postgres), PWA
+- **Order integrity without authentication**: client-submitted prices are never trusted — the server re-reads the DB and recomputes the total; IP-based rate limiting (429 + Retry-After); bots caught by a honeypot field get a fake success response; room numbers are regex-validated server-side — removing login bought UX without trading away security
+- **Business hours enforced at the DB trigger**: a Postgres BEFORE INSERT trigger reads the store's JSONB settings, decides in Asia/Seoul time, and handles hours that cross midnight; its exceptions map to 409 + an error code that drives localized messaging — closing the direct-API-call and stale-tab loopholes
+- **Multilingual ordering + multi-channel order alerts**: EN / 中文 / 日本語 (next-intl), Supabase Realtime monitoring plus TTS voice, Web Push, and Telegram (configurable from the owner's admin UI) — a missed order is lost revenue for the store
+- **Stack**: Next.js 14, next-intl, Zustand, Supabase (Realtime + Postgres + Edge Functions), PWA, 10 Playwright E2E specs
 
 ### 🧩 Other Projects
 
