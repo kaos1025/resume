@@ -1,6 +1,6 @@
 # 지정민 Ji Jungmin
 
-**시니어 백엔드 엔지니어 | Java/Spring 대용량 커머스 백엔드 18년 · MSA·Kafka·샤딩 · 팀 리딩 3년 · AI 풀스택 제품 출시**
+**AI-Native 시니어 백엔드 엔지니어 | Java/Spring 대용량 커머스 백엔드 18년 · MSA·Kafka·샤딩 · 팀 리딩 3년 · AI 풀스택 제품 출시 · Claude Code 기반 레거시 현대화**
 
 ✉️ kaos1025@gmail.com · 🔗 [github.com/kaos1025](https://github.com/kaos1025)
 
@@ -14,6 +14,7 @@
 - **3억 건 · 수천 TPS** 규모 상품 플랫폼 아키텍처 설계·구축·운영 전 주기 경험
 - 레거시 현대화 (MSA 전환, MySQL Sharding, MSSQL→MongoDB 이관) 및 무중단 대규모 마이그레이션 전문
 - **AI·풀스택 인디 프로덕트 직접 설계·출시·운영** — Google Play 정식 출시 앱(SuppleCut), 실결제 운영 중인 커머스 자사몰(jullyssy.shop), 실제 업체 납품 B2B QR 주문 PWA(Pizza of Legend) 포함
+- **AI-Native 엔지니어링 실전 적용**: Claude Code 기반 개발 워크플로우를 현업 레거시 현대화·1인 풀스택 제품 출시·운영 자동화에 직접 적용하고, 멀티 LLM 라우팅·비용 통제·안전 가드레일까지 설계·구현
 
 ---
 
@@ -27,7 +28,7 @@
 | **Messaging / Pipeline** | Apache Kafka, Apache Spark (Streaming), APScheduler |
 | **Infra / Ops** | Kubernetes (Private Cloud), Prometheus, Grafana, DataDog ｜ GitHub Actions (CI/CD), Docker, Vercel, Cloudflare Pages · Workers, Supabase Edge Functions, Firebase (App Check · Analytics) |
 | **Middleware** | Apache ShardingSphere-JDBC |
-| **AI / ML / LLM 통합** | Gemini · Claude API 통합, 비용 티어 기반 멀티 모델 라우팅, Cloudflare AI Gateway 경유 라우팅, LLM 비용 통제 패턴 (캐시·레이트리밋·지출 상한 서킷브레이커), AI 보조 개발 (Claude Code) |
+| **AI / ML / LLM 통합** | Gemini · Claude API 통합, 비용 티어 기반 멀티 모델 라우팅, Cloudflare AI Gateway 경유 라우팅, LLM 비용 통제 패턴 (캐시·레이트리밋·지출 상한 서킷브레이커), AI-Native 개발 워크플로우 (Claude Code 기반 레거시 전환·아키텍처 설계·테스트·리뷰 자동화) |
 | **Payments** | TossPayments, Google Play Billing (IAP) |
 | **협업 / 테스트** | Git, Jira, Postman, Playwright (E2E), Vitest |
 | **Architecture** | MSA, CQRS, Event-Driven, Saga Pattern, DDD, BFF/Proxy, 멱등 작업 큐(Idempotent Job Queue) |
@@ -44,7 +45,8 @@
 
 - **레거시 전면 현대화**: 기존 PHP 기반 내부 업무 화면 100여 본을 Java 17+ / Spring Boot 기반 REST API + React 프론트엔드 구조로 전환 설계 및 개발 리딩
 - **백엔드 아키텍처 & API 개발**: 프론트엔드 연계용 REST API 설계·구현, Oracle SQL 및 JPA 기반 데이터 모델링·영속성 계층 구축, 발주사 공통 컴포넌트 연계
-- **외주 개발 리딩 & AI 기반 생산성 향상**: 프론트엔드·퍼블리셔 등 외주 인력과의 API 스펙 조율·일정 관리, Claude Code 기반 AI 보조 개발 워크플로우 적용으로 백엔드 개발·전환 속도 극대화
+- **외주 개발 리딩**: 프론트엔드·퍼블리셔 등 외주 인력과의 API 스펙 조율·일정 관리
+- **AI-Native 레거시 전환**: Claude Code 기반 AI 보조 개발 워크플로우를 PHP → Spring Boot/React(100여 본) 전환·API 설계·테스트 작성 전반에 실전 적용해 대규모 레거시 전환 생산성 극대화
 - **기술 스택**: `Java 17+`, `Spring Boot`, `Oracle SQL`, `JPA`, `REST API`, `React (연계)`, `Git`, `Claude Code`
 
 ---

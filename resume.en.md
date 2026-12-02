@@ -1,6 +1,6 @@
 # Ji Jungmin
 
-**Senior Backend Engineer | Java/Spring · 18 yrs in Large-Scale Commerce · MSA · Kafka · Sharding · 3 yrs Team Lead · Ships AI Full-Stack Products**
+**AI-Native Senior Backend Engineer | Java/Spring · 18 yrs in Large-Scale Commerce · MSA · Kafka · Sharding · 3 yrs Team Lead · Ships AI Full-Stack Products · Claude Code-Driven Legacy Modernization**
 
 ✉️ kaos1025@gmail.com · 🔗 [github.com/kaos1025](https://github.com/kaos1025)
 
@@ -14,6 +14,7 @@
 - Full-lifecycle architecture, build, and operations of a product platform at **300M+ records · thousands of TPS**
 - Legacy modernization specialist — MSA migration, MySQL sharding, MSSQL→MongoDB migration, and zero-downtime large-scale data migration
 - **Personally designs, ships, and operates AI/full-stack indie products** — including a released Google Play app (SuppleCut), a D2C commerce store taking live payments (jullyssy.shop), and a B2B hotel QR-ordering PWA delivered to a real client (Pizza of Legend)
+- **AI-native engineering in practice**: applies a Claude Code-based development workflow directly to legacy modernization at work, solo full-stack product launches, and operations automation — and designs and builds the multi-LLM routing, cost controls, and safety guardrails behind them
 
 ---
 
@@ -27,7 +28,7 @@
 | **Messaging / Pipeline** | Apache Kafka, Apache Spark (Streaming), APScheduler |
 | **Infra / Ops** | Kubernetes (Private Cloud), Prometheus, Grafana, DataDog ｜ GitHub Actions (CI/CD), Docker, Vercel, Cloudflare Pages & Workers, Supabase Edge Functions, Firebase (App Check · Analytics) |
 | **Middleware** | Apache ShardingSphere-JDBC |
-| **AI / ML / LLM** | Gemini & Claude API integration, cost-tiered multi-model routing, routing via Cloudflare AI Gateway, LLM cost-control patterns (caching, rate limiting, spend-cap circuit breaker), AI-assisted development (Claude Code) |
+| **AI / ML / LLM** | Gemini & Claude API integration, cost-tiered multi-model routing, routing via Cloudflare AI Gateway, LLM cost-control patterns (caching, rate limiting, spend-cap circuit breaker), AI-native development workflow (Claude Code-driven legacy conversion, architecture design, test and review automation) |
 | **Payments** | TossPayments, Google Play Billing (IAP) |
 | **Collaboration / Testing** | Git, Jira, Postman, Playwright (E2E), Vitest |
 | **Architecture** | MSA, CQRS, Event-Driven, Saga Pattern, DDD, BFF/Proxy, Idempotent Job Queue |
@@ -44,7 +45,8 @@
 
 - **Full legacy modernization**: designed and led the conversion of roughly 100 PHP-based internal operations screens into a Java 17+ / Spring Boot REST API + React frontend architecture
 - **Backend architecture & API development**: designed and built REST APIs for frontend integration, Oracle SQL and JPA-based data modeling and persistence layer, and integration with the client's shared components
-- **Leading outsourced development & AI-driven productivity**: coordinated API specs and schedules with outsourced frontend and publishing staff, and applied a Claude Code-based AI-assisted development workflow to maximize backend development and migration velocity
+- **Leading outsourced development**: coordinated API specs and schedules with outsourced frontend and publishing staff
+- **AI-native legacy conversion**: applied a Claude Code-based AI-assisted development workflow end to end across the PHP → Spring Boot/React conversion (~100 screens), API design, and test authoring — maximizing productivity on a large-scale legacy migration
 - **Stack**: `Java 17+`, `Spring Boot`, `Oracle SQL`, `JPA`, `REST API`, `React (integration)`, `Git`, `Claude Code`
 
 ---
