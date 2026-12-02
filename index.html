@@ -283,7 +283,7 @@
 
   /* ── print = clean PDF ─────────────────────────── */
   @media print {
-    @page { size: A4; margin: 14mm 14mm; }
+    @page { size: A4; margin: 12.5mm; }
     body { background: #fff; font-size: 10.5pt; line-height: 1.5; }
     .bar, footer { display: none !important; }
     .wrap { max-width: none; padding: 0; }
@@ -294,7 +294,7 @@
     .md th { background: var(--navy) !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .md tbody tr:nth-child(even) { background: #f7f9fd !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .md a { color: var(--ink); border: none; }
-    h3, h4 { break-after: avoid; }
+    h2, h3, h4 { break-after: avoid; }
     li, tr { break-inside: avoid; }
   }
 </style>
