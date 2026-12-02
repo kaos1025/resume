@@ -23,7 +23,7 @@
 | --- | --- |
 | **Backend** | Java 21 (주력), Spring Boot 3.x, C#.NET, Python 3.11 |
 | **Frontend / Mobile** | Next.js 14 (App Router), Flutter / Dart, Preact + Vite |
-| **DB / Storage** | MySQL (Sharding), MSSQL, MongoDB (WiredTiger), PostgreSQL, Redis, Supabase |
+| **DB / Storage** | MySQL (Sharding), MSSQL, Oracle, MongoDB (WiredTiger), PostgreSQL, Redis, Supabase |
 | **Messaging / Pipeline** | Apache Kafka, Apache Spark (Streaming), APScheduler |
 | **Infra / Ops** | Kubernetes (Private Cloud), Prometheus, Grafana, DataDog ｜ GitHub Actions (CI/CD), Docker, Vercel, Cloudflare Pages · Workers, Supabase Edge Functions, Firebase (App Check · Analytics) |
 | **Middleware** | Apache ShardingSphere-JDBC |
@@ -35,6 +35,19 @@
 ---
 
 ## Experience
+
+### 🏢 빗썸(Bithumb) BOS 3.0 고도화 프로젝트 (프리랜서)
+
+**백엔드 PL (Project Leader)** · 2026.08 – 진행 중 *(2027.07 런칭 예정)*
+
+> 내부 업무 시스템(BOS 1.0)을 차세대 시스템(BOS 3.0)으로 업그레이드하는 백오피스 고도화 프로젝트의 백엔드 PL 수행.
+
+- **레거시 전면 현대화**: 기존 PHP 기반 내부 업무 화면 100여 본을 Java 17+ / Spring Boot 기반 REST API + React 프론트엔드 구조로 전환 설계 및 개발 리딩
+- **백엔드 아키텍처 & API 개발**: 프론트엔드 연계용 REST API 설계·구현, Oracle SQL 및 JPA 기반 데이터 모델링·영속성 계층 구축, 발주사 공통 컴포넌트 연계
+- **외주 개발 리딩 & AI 기반 생산성 향상**: 프론트엔드·퍼블리셔 등 외주 인력과의 API 스펙 조율·일정 관리, Claude Code 기반 AI 보조 개발 워크플로우 적용으로 백엔드 개발·전환 속도 극대화
+- **기술 스택**: `Java 17+`, `Spring Boot`, `Oracle SQL`, `JPA`, `REST API`, `React (연계)`, `Git`, `Claude Code`
+
+---
 
 ### 🏢 주식회사 지마켓
 

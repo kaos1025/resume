@@ -23,7 +23,7 @@
 | --- | --- |
 | **Backend** | Java 21 (primary), Spring Boot 3.x, C#.NET, Python 3.11 |
 | **Frontend / Mobile** | Next.js 14 (App Router), Flutter / Dart, Preact + Vite |
-| **DB / Storage** | MySQL (Sharding), MSSQL, MongoDB (WiredTiger), PostgreSQL, Redis, Supabase |
+| **DB / Storage** | MySQL (Sharding), MSSQL, Oracle, MongoDB (WiredTiger), PostgreSQL, Redis, Supabase |
 | **Messaging / Pipeline** | Apache Kafka, Apache Spark (Streaming), APScheduler |
 | **Infra / Ops** | Kubernetes (Private Cloud), Prometheus, Grafana, DataDog ｜ GitHub Actions (CI/CD), Docker, Vercel, Cloudflare Pages & Workers, Supabase Edge Functions, Firebase (App Check · Analytics) |
 | **Middleware** | Apache ShardingSphere-JDBC |
@@ -35,6 +35,19 @@
 ---
 
 ## Experience
+
+### 🏢 Bithumb — BOS 3.0 Modernization Project (Freelance)
+
+**Backend PL (Project Leader)** · Aug 2026 – Present *(launch targeted for Jul 2027)*
+
+> Backend PL on a back-office modernization project upgrading the internal operations system (BOS 1.0) to its next-generation replacement (BOS 3.0).
+
+- **Full legacy modernization**: designed and led the conversion of roughly 100 PHP-based internal operations screens into a Java 17+ / Spring Boot REST API + React frontend architecture
+- **Backend architecture & API development**: designed and built REST APIs for frontend integration, Oracle SQL and JPA-based data modeling and persistence layer, and integration with the client's shared components
+- **Leading outsourced development & AI-driven productivity**: coordinated API specs and schedules with outsourced frontend and publishing staff, and applied a Claude Code-based AI-assisted development workflow to maximize backend development and migration velocity
+- **Stack**: `Java 17+`, `Spring Boot`, `Oracle SQL`, `JPA`, `REST API`, `React (integration)`, `Git`, `Claude Code`
+
+---
 
 ### 🏢 Gmarket Inc.
 
