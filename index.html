@@ -295,6 +295,7 @@
     .md tbody tr:nth-child(even) { background: #f7f9fd !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .md a { color: var(--ink); border: none; }
     h2, h3, h4 { break-after: avoid; }
+    .md h3 + p { break-after: avoid; } /* role/date line stays with what follows */
     li, tr { break-inside: avoid; }
   }
 </style>
