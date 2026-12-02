@@ -288,15 +288,16 @@
     .bar, footer { display: none !important; }
     .wrap { max-width: none; padding: 0; }
     .sheet { border: none; box-shadow: none; border-radius: 0; padding: 0; }
-    .md h2 { margin-top: 18px; }
+    .md h2 { margin-top: 14px; }
     .md h3 { margin-top: 14px; }
+    .md hr { margin: 16px 0; }
     .md blockquote { background: #f4f7fd !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .md th { background: var(--navy) !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .md tbody tr:nth-child(even) { background: #f7f9fd !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .md a { color: var(--ink); border: none; }
     h2, h3, h4 { break-after: avoid; }
-    .md h3 + p { break-after: avoid; } /* role/date line stays with what follows */
-    li, tr { break-inside: avoid; }
+    .md h3 + p, .md h4 + p { break-after: avoid; } /* role/date line stays with what follows */
+    li, tr, blockquote { break-inside: avoid; }
   }
 </style>
 </head>
